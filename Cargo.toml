@@ -1,0 +1,14 @@
+[package]
+name = "word-gen"
+version = "0.1.0"
+edition = "2024"
+description = "Generates random, realistic-sounding words from character transition tables."
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
