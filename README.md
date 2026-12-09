@@ -69,6 +69,25 @@ platform's data directory:
 A missing model file is treated as an untrained model (all weights `0`). `train` creates the file,
 and its parent directories, if they don't exist.
 
+The file has a format version and a table for each state, keyed by `start` or the character. Each
+table maps a next symbol, `a`-`z` or `end`, to its weight. Zero weights and tables with only zero
+weights are left out. For example, after training on `hi`:
+
+```json
+{
+  "version": 1,
+  "tables": {
+    "start": { "h": 1 },
+    "h": { "i": 1 },
+    "i": { "end": 1 }
+  }
+}
+```
+
+A model file with a different version, an unknown key or an invalid weight is rejected. `train`
+replaces the file only after it has been written completely, so an interrupted `train` leaves the
+previous model intact.
+
 ## Usage
 
 ```
@@ -86,7 +105,11 @@ word-gen [--model <path>] train <filename>
 | `--model <path>`  | Uses the model file at `<path>` instead of the default one.              |
 | `--seed <seed>`   | Seeds the random number generator, so the output is reproducible.        |
 
-`<max-length>` must be at least `1`. `<seed>` is an unsigned 64-bit integer.
+`<max-length>` must be at least `1`. `<seed>` is an unsigned 64-bit integer. The same seed and
+model give the same word with the same build of the program.
+
+`gen` prints the word followed by a newline. `train` prints nothing. On an error, the program
+prints a message to stderr and exits with a nonzero status.
 
 ## Development
 
