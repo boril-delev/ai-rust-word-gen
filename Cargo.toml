@@ -6,6 +6,7 @@ description = "Generates random, realistic-sounding words from character transit
 publish = false
 
 [dependencies]
+rand = { version = "0.10.5", features = ["chacha"] }
 
 [lints.rust]
 unsafe_code = "forbid"
