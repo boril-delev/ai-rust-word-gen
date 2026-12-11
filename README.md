@@ -69,6 +69,36 @@ platform's data directory:
 A missing model file is treated as an untrained model (all weights `0`). `train` creates the file,
 and its parent directories, if they don't exist.
 
+The model file looks like this:
+
+```json
+{
+    "version": 1,
+    "tables": {
+        "start": {
+            "a": 120,
+            "b": 40
+        },
+        "a": {
+            "n": 300,
+            "end": 55
+        }
+    }
+}
+```
+
+- `version` is the format version. The program reads only version `1`, and rejects any other
+  version.
+- `tables` maps each state (`start` or a letter `a`-`z`) to its table. A table maps each next
+  symbol (a letter `a`-`z` or `end`) to its weight.
+- A missing table or symbol has a weight of `0`. When saving, zero weights and tables with only
+  zero weights are left out, and the keys are written in a fixed order (`start`, then `a`-`z`;
+  `a`-`z`, then `end`).
+- Loading rejects a file with a missing or unsupported `version`, an unknown field or key, an
+  uppercase key, a duplicate key, or a weight that isn't an integer from `0` to `2^64 - 1`.
+- Saving writes a temporary file next to the model file and then replaces the model file with it,
+  so a failed save keeps the previous model.
+
 ## Usage
 
 ```
